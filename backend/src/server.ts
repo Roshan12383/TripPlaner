@@ -9,7 +9,7 @@ import cookieParser from "cookie-parser"
 
 
 const app=express();
-const port= process.env.PORT ||4005;
+const port= process.env.PORT;
 
 app.use(cors({
     origin: process.env.FRONTEND_URL,
