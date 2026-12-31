@@ -12,6 +12,9 @@ import { signInWithPopup } from "firebase/auth"
 import { auth, provider } from "@/lib/firebase"
 import api from "@/lib/axios"
 import { useNavigate } from "react-router-dom"
+import { useDispatch } from "react-redux"
+import type { AppDispatch } from "@/redux/store"
+import { setUser } from "@/redux/authSlice"
 
 
 const features=[
@@ -28,6 +31,8 @@ const Login=()=>{
    const[error,setError]=useState("")
    const navigate=useNavigate()
 
+   const dispatch=useDispatch<AppDispatch>();
+
    const handleGoogleAuth=async()=>{
     try {
         setLoading(true);
@@ -36,8 +41,8 @@ const Login=()=>{
        const result=await signInWithPopup(auth,provider);
        const firebaseToken=await result.user.getIdToken();
        const {data}=await api.post("/api/auth/google",{firebaseToken})
-       console.log(data)
-       navigate("/",{replace:true})
+       dispatch(setUser(data.user))
+       navigate("/home",{replace:true})
        setLoading(false);
 
     } catch (error) {
@@ -99,6 +104,7 @@ const Login=()=>{
               <div className="h-px w-32 bg-gradient-to-r from-transparent to-blue-500"/>
               <Plane className="h-9 w-9 rotate-45 text-blue-600"/>
         </motion.div>
+        
             <motion.div 
             initial={{opacity:0,y:40}}
             animate={{opacity:1,y:0}}

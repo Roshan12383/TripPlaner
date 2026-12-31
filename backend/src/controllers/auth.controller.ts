@@ -71,3 +71,19 @@ export const logOut=async(req:Request,res:Response)=>{
     return res.status(500).json({message:"LogOut Failed",success:false})
    }
 }
+
+
+export const getCurrentUser=async(req:Request,res:Response)=>{
+  try {
+    if(!req.user){
+       return res.status(400).json({message:"Unauthorized",success:false})
+    }
+    
+    const{id,name,email,photoUrl,role,tripCoins}=req.user
+
+    return res.status(200).json({message:"Current User Fetched Successfully",success:true,user:{id,name,email,photoUrl,role,tripCoins}})
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({message:"Current User not found",success:false})
+  }
+}
