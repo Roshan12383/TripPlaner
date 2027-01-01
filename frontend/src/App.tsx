@@ -9,6 +9,7 @@ import { setUser } from "./redux/authSlice"
 import LoadingScreen from "./components/LoadingScreen"
 import ProtectedRoute from "./components/ProtectedRoute"
 import PageNotFound from "./pages/PageNotFound"
+import PlanTrip from "./pages/PlanTrip"
 
 
 function App(){
@@ -41,6 +42,7 @@ function App(){
 
         <Route element={<ProtectedRoute/>}>
           <Route path="/home" element={<Home/>}/>
+          <Route path="/plan-trip" element={<PlanTrip/>}/>
         </Route>
 
         <Route path="/" element={<Navigate to={isAuthenticated ? "/home" : "/login" }/>}/>
